@@ -3,6 +3,14 @@ import 'package:flutter/material.dart';
 class CoffeePrefs extends StatelessWidget {
   const CoffeePrefs({super.key});
 
+  void IncreaseStrength() {
+    print("Increase coffee strength");
+  }
+
+  void IncreaseSugar() {
+    print("Increase coffee sugar");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -15,7 +23,16 @@ class CoffeePrefs extends StatelessWidget {
             SizedBox(width: 5),
             Text("3"),
             Expanded(child: SizedBox()),
-            Text("+"),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.brown,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                IncreaseStrength();
+              },
+              child: Text("+"),
+            ),
           ],
         ),
         Row(
@@ -26,7 +43,16 @@ class CoffeePrefs extends StatelessWidget {
             SizedBox(width: 5),
             Text("3"),
             Expanded(child: SizedBox()),
-            Text("+"),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.brown,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () {
+                IncreaseSugar();
+              },
+              child: Text("+"),
+            ),
           ],
         ),
       ],
