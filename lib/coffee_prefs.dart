@@ -31,11 +31,11 @@ class _CoffeePrefsState extends State<CoffeePrefs> {
       children: [
         Row(
           children: [
-            Image.asset('assets/img/coffee-beans.png', width: 20),
             SizedBox(width: 5),
             Text("Strength:"),
             SizedBox(width: 5),
-            Text("$strength"),
+            for (int i = 0; i < strength; i++)
+              Image.asset('assets/img/coffee-beans.png', width: 20),
             Expanded(child: SizedBox()),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -51,11 +51,12 @@ class _CoffeePrefsState extends State<CoffeePrefs> {
         ),
         Row(
           children: [
-            Image.asset('assets/img/sugar-cube.png', width: 20),
             SizedBox(width: 5),
             Text("Sugars:"),
             SizedBox(width: 5),
-            Text("$sugar"),
+            if (sugar == 0) Text("No Sugar.."),
+            for (int i = 0; i < sugar; i++)
+              Image.asset('assets/img/sugar-cube.png', width: 20),
             Expanded(child: SizedBox()),
             FilledButton(
               style: FilledButton.styleFrom(
