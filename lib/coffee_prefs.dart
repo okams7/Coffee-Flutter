@@ -1,14 +1,28 @@
 import 'package:flutter/material.dart';
 
-class CoffeePrefs extends StatelessWidget {
+class CoffeePrefs extends StatefulWidget {
   const CoffeePrefs({super.key});
 
-  void IncreaseStrength() {
-    print("Increase coffee strength");
+  @override
+  State<CoffeePrefs> createState() => _CoffeePrefsState();
+}
+
+class _CoffeePrefsState extends State<CoffeePrefs> {
+  int strength = 1;
+  int sugar = 1;
+
+  void increaseStrength() {
+    setState(() {
+      strength = strength < 5 ? strength + 1 : 1;
+    });
+    print("Increase coffee strength $strength");
   }
 
-  void IncreaseSugar() {
-    print("Increase coffee sugar");
+  void increaseSugar() {
+    setState(() {
+      sugar = sugar < 5 ? sugar + 1 : 0;
+    });
+    print("Increase coffee sugar $sugar");
   }
 
   @override
@@ -21,7 +35,7 @@ class CoffeePrefs extends StatelessWidget {
             SizedBox(width: 5),
             Text("Strength:"),
             SizedBox(width: 5),
-            Text("3"),
+            Text("$strength"),
             Expanded(child: SizedBox()),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -29,7 +43,7 @@ class CoffeePrefs extends StatelessWidget {
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
-                IncreaseStrength();
+                increaseStrength();
               },
               child: Text("+"),
             ),
@@ -41,7 +55,7 @@ class CoffeePrefs extends StatelessWidget {
             SizedBox(width: 5),
             Text("Sugars:"),
             SizedBox(width: 5),
-            Text("3"),
+            Text("$sugar"),
             Expanded(child: SizedBox()),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -49,7 +63,7 @@ class CoffeePrefs extends StatelessWidget {
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
-                IncreaseSugar();
+                increaseSugar();
               },
               child: Text("+"),
             ),
