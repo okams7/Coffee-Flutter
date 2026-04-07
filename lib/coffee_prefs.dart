@@ -1,3 +1,5 @@
+import 'package:coffee/custom_widgets/styled_body_text.dart';
+import 'package:coffee/custom_widgets/styled_button.dart';
 import 'package:flutter/material.dart';
 
 class CoffeePrefs extends StatefulWidget {
@@ -32,16 +34,12 @@ class _CoffeePrefsState extends State<CoffeePrefs> {
         Row(
           children: [
             SizedBox(width: 5),
-            Text("Strength:"),
+            StyledBodyText("Strength:"),
             SizedBox(width: 5),
             for (int i = 0; i < strength; i++)
               Image.asset('assets/img/coffee-beans.png', width: 20),
             Expanded(child: SizedBox()),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.brown,
-                foregroundColor: Colors.white,
-              ),
+            StyledButton(
               onPressed: () {
                 increaseStrength();
               },
@@ -52,17 +50,13 @@ class _CoffeePrefsState extends State<CoffeePrefs> {
         Row(
           children: [
             SizedBox(width: 5),
-            Text("Sugars:"),
+            StyledBodyText("Sugars:"),
             SizedBox(width: 5),
             if (sugar == 0) Text("No Sugar.."),
             for (int i = 0; i < sugar; i++)
               Image.asset('assets/img/sugar-cube.png', width: 20),
             Expanded(child: SizedBox()),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: Colors.brown,
-                foregroundColor: Colors.white,
-              ),
+            StyledButton(
               onPressed: () {
                 increaseSugar();
               },
