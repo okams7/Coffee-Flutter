@@ -1,5 +1,6 @@
 import 'package:coffee/coffee_prefs.dart';
 import 'package:coffee/custom_widgets/styled_body_text.dart';
+import 'package:coffee/custom_widgets/styled_button.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatefulWidget {
@@ -10,7 +11,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  String _coffeeLabel = "";
+  final TextEditingController _coffeeController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,7 @@ class _HomeState extends State<Home> {
           Container(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
+              controller: _coffeeController,
               style: TextStyle(color: Colors.brown[900]),
               decoration: InputDecoration(
                 label: Text("Coffee label"),
@@ -49,12 +51,6 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-              onChanged: (value) {
-                setState(() {
-                  _coffeeLabel = value;
-                });
-                print(_coffeeLabel);
-              },
             ),
           ),
           Container(
@@ -66,6 +62,15 @@ class _HomeState extends State<Home> {
             color: Colors.brown[100],
             padding: EdgeInsets.all(20),
             child: CoffeePrefs(),
+          ),
+          Container(
+            padding: EdgeInsets.all(16),
+            child: StyledButton(
+              onPressed: () {
+                print(_coffeeController.text.trim());
+              },
+              child: Text("print"),
+            ),
           ),
           Expanded(
             child: Image.asset(
